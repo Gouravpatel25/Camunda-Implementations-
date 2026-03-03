@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="328abc1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:process id="Process_oodcys8" name="Demo KYC BPMN" isExecutable="true">
+    <bpmn:sequenceFlow id="Flow_01xfy6g" sourceRef="kafkaStartEvent" targetRef="Activity_0yfnewp" />
+    <bpmn:userTask id="Activity_0yfnewp" name="Fill-up the application form">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="applicationForm" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_01xfy6g</bpmn:incoming>
+      <bpmn:outgoing>Flow_0n51la7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_13ihibf">
+      <bpmn:incoming>Flow_1thewct</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0n51la7" sourceRef="Activity_0yfnewp" targetRef="Gateway_1ntj4oh" />
+    <bpmn:sequenceFlow id="Flow_00q242v" sourceRef="extractAaddharDetails" targetRef="Gateway_1ppogyf" />
+    <bpmn:serviceTask id="extractAaddharDetails" name="Extract aaddhar details" zeebe:modelerTemplate="idp-unstructured-extraction-connector-6fe68c80-4c7d-46fb-be1a-39b231616f68" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjE5LjE3ODkiIGhlaWdodD0iMTkuMTc4OSIgZmlsbD0id2hpdGUiIGZpbGwtb3BhY2l0eT0iMC4wMSIgc3R5bGU9Im1peC1ibGVuZC1tb2RlOm11bHRpcGx5Ii8+CjxwYXRoIGQ9Ik0xNi43ODA2IDcuMTkyMDhIMTEuOTg1OVYyLjM5NzM3SDE2Ljc4MDZWNy4xOTIwOFpNMTMuMTg0NiA1Ljk5MzRIMTUuNTgxOVYzLjU5NjA1SDEzLjE4NDZWNS45OTM0WiIgZmlsbD0iI0ZDNUQwRCIvPgo8cGF0aCBkPSJNMTAuMTg3OSA4Ljk5MDFWNS4zOTQwN0g1LjM5MzE4VjEzLjc4NDhIMTMuNzgzOVY4Ljk5MDFIMTAuMTg3OVpNNi41OTE4NiA2LjU5Mjc0SDguOTg5MjFWOC45OTAxSDYuNTkxODZWNi41OTI3NFpNOC45ODkyMSAxMi41ODYxSDYuNTkxODZWMTAuMTg4OEg4Ljk4OTIxVjEyLjU4NjFaTTEyLjU4NTIgMTIuNTg2MUgxMC4xODc5VjEwLjE4ODhIMTIuNTg1MlYxMi41ODYxWiIgZmlsbD0iI0ZDNUQwRCIvPgo8cGF0aCBkPSJNMTUuNTgxOSAxNi43ODE1SDMuNTk1MTZDMy4yNzczNyAxNi43ODExIDIuOTcyNjkgMTYuNjU0NyAyLjc0Nzk3IDE2LjQzQzIuNTIzMjYgMTYuMjA1MyAyLjM5Njg1IDE1LjkwMDYgMi4zOTY0OCAxNS41ODI4VjMuNTk2MDVDMi4zOTY4NSAzLjI3ODI1IDIuNTIzMjYgMi45NzM1NyAyLjc0Nzk3IDIuNzQ4ODZDMi45NzI2OSAyLjUyNDE0IDMuMjc3MzcgMi4zOTc3MyAzLjU5NTE2IDIuMzk3MzdIOS41ODg1NVYzLjU5NjA1SDMuNTk1MTZWMTUuNTgyOEgxNS41ODE5VjkuNTg5NDRIMTYuNzgwNlYxNS41ODI4QzE2Ljc4MDMgMTUuOTAwNiAxNi42NTM5IDE2LjIwNTMgMTYuNDI5MSAxNi40M0MxNi4yMDQ0IDE2LjY1NDcgMTUuODk5NyAxNi43ODExIDE1LjU4MTkgMTYuNzgxNVoiIGZpbGw9IiMxNjE2MTYiLz4KPC9zdmc+Cg==">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:idp-extraction-connector-template:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="=uploadAaddhar" target="input.document" />
+          <zeebe:input source="= input.extractionType" target="input.extractionType" />
+          <zeebe:input source="=[&#10;  {&#10;    &#34;name&#34;: &#34;customerName&#34;,&#10;    &#34;prompt&#34;: &#34;Extract the name in english from the given pdf &#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;dob&#34;,&#10;    &#34;prompt&#34;: &#34;Extract the dob from the given pdf in YYYY-MM-DD format&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;aaddharNumber&#34;,&#10;    &#34;prompt&#34;: &#34;Extract the 12 digit aaddhar number written in bold without including space in  between&#34;&#10;  }&#10;]" target="input.taxonomyItems" />
+          <zeebe:input source="= input.includedFields" target="input.includedFields" />
+          <zeebe:input source="= input.renameMappings" target="input.renameMappings" />
+          <zeebe:input source="= input.delimiter" target="input.delimiter" />
+          <zeebe:input source="={&#10;  &#34;modelId&#34;: &#34;cohere-command-a&#34;,&#10;  &#34;maxTokens&#34;: 512,&#10;  &#34;temperature&#34;: 0.5,&#10;  &#34;topP&#34;: 0.9&#10;}" target="input.converseData" />
+          <zeebe:input source="azure" target="baseRequest.type" />
+          <zeebe:input source="{{secrets.IDP_AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT}}" target="baseRequest.documentIntelligenceConfiguration.endpoint" />
+          <zeebe:input source="{{secrets.IDP_AZURE_DOCUMENT_INTELLIGENCE_KEY}}" target="baseRequest.documentIntelligenceConfiguration.apiKey" />
+          <zeebe:input source="false" target="baseRequest.aiFoundryConfig.usingOpenAI" />
+          <zeebe:input source="{{secrets.IDP_AZURE_AI_FOUNDRY_ENDPOINT}}" target="baseRequest.aiFoundryConfig.endpoint" />
+          <zeebe:input source="{{secrets.IDP_AZURE_AI_FOUNDRY_KEY}}" target="baseRequest.aiFoundryConfig.apiKey" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="2" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connector.IdpExtractionOutBoundTemplate.v1" />
+          <zeebe:header key="resultVariable" value="aaddharData" />
+          <zeebe:header key="retryBackoff" value="PT0S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1drakd7</bpmn:incoming>
+      <bpmn:outgoing>Flow_00q242v</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_1ntj4oh">
+      <bpmn:incoming>Flow_0n51la7</bpmn:incoming>
+      <bpmn:outgoing>Flow_1drakd7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1dtw7xr</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1drakd7" sourceRef="Gateway_1ntj4oh" targetRef="extractAaddharDetails">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=idType = "aaddhar"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1dtw7xr" sourceRef="Gateway_1ntj4oh" targetRef="extractPanDetails">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=idType = "pan"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:serviceTask id="extractPanDetails" name="Extract Pan Card Details" zeebe:modelerTemplate="idp-unstructured-extraction-connector-b8bea905-cbc8-449a-8e5a-3df1cc66c4d8" zeebe:modelerTemplateVersion="3" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjE5LjE3ODkiIGhlaWdodD0iMTkuMTc4OSIgZmlsbD0id2hpdGUiIGZpbGwtb3BhY2l0eT0iMC4wMSIgc3R5bGU9Im1peC1ibGVuZC1tb2RlOm11bHRpcGx5Ii8+CjxwYXRoIGQ9Ik0xNi43ODA2IDcuMTkyMDhIMTEuOTg1OVYyLjM5NzM3SDE2Ljc4MDZWNy4xOTIwOFpNMTMuMTg0NiA1Ljk5MzRIMTUuNTgxOVYzLjU5NjA1SDEzLjE4NDZWNS45OTM0WiIgZmlsbD0iI0ZDNUQwRCIvPgo8cGF0aCBkPSJNMTAuMTg3OSA4Ljk5MDFWNS4zOTQwN0g1LjM5MzE4VjEzLjc4NDhIMTMuNzgzOVY4Ljk5MDFIMTAuMTg3OVpNNi41OTE4NiA2LjU5Mjc0SDguOTg5MjFWOC45OTAxSDYuNTkxODZWNi41OTI3NFpNOC45ODkyMSAxMi41ODYxSDYuNTkxODZWMTAuMTg4OEg4Ljk4OTIxVjEyLjU4NjFaTTEyLjU4NTIgMTIuNTg2MUgxMC4xODc5VjEwLjE4ODhIMTIuNTg1MlYxMi41ODYxWiIgZmlsbD0iI0ZDNUQwRCIvPgo8cGF0aCBkPSJNMTUuNTgxOSAxNi43ODE1SDMuNTk1MTZDMy4yNzczNyAxNi43ODExIDIuOTcyNjkgMTYuNjU0NyAyLjc0Nzk3IDE2LjQzQzIuNTIzMjYgMTYuMjA1MyAyLjM5Njg1IDE1LjkwMDYgMi4zOTY0OCAxNS41ODI4VjMuNTk2MDVDMi4zOTY4NSAzLjI3ODI1IDIuNTIzMjYgMi45NzM1NyAyLjc0Nzk3IDIuNzQ4ODZDMi45NzI2OSAyLjUyNDE0IDMuMjc3MzcgMi4zOTc3MyAzLjU5NTE2IDIuMzk3MzdIOS41ODg1NVYzLjU5NjA1SDMuNTk1MTZWMTUuNTgyOEgxNS41ODE5VjkuNTg5NDRIMTYuNzgwNlYxNS41ODI4QzE2Ljc4MDMgMTUuOTAwNiAxNi42NTM5IDE2LjIwNTMgMTYuNDI5MSAxNi40M0MxNi4yMDQ0IDE2LjY1NDcgMTUuODk5NyAxNi43ODExIDE1LjU4MTkgMTYuNzgxNVoiIGZpbGw9IiMxNjE2MTYiLz4KPC9zdmc+Cg==">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:idp-extraction-connector-template:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="=uploadPan" target="input.document" />
+          <zeebe:input source="= input.extractionType" target="input.extractionType" />
+          <zeebe:input source="=[&#10;  {&#10;    &#34;name&#34;: &#34;panCardNumber&#34;,&#10;    &#34;prompt&#34;: &#34;Extract 10 alphanumeric string combination written in bold &#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;name&#34;,&#10;    &#34;prompt&#34;: &#34;extract the full name of the person written in bold &#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;dob&#34;,&#10;    &#34;prompt&#34;: &#34;Extract the dob from the given pdf in YYYY-MM-DD format&#34;&#10;  }&#10;]" target="input.taxonomyItems" />
+          <zeebe:input source="= input.includedFields" target="input.includedFields" />
+          <zeebe:input source="= input.renameMappings" target="input.renameMappings" />
+          <zeebe:input source="= input.delimiter" target="input.delimiter" />
+          <zeebe:input source="={&#10;  &#34;modelId&#34;: &#34;cohere-command-a&#34;,&#10;  &#34;maxTokens&#34;: 512,&#10;  &#34;temperature&#34;: 0.5,&#10;  &#34;topP&#34;: 0.9&#10;}" target="input.converseData" />
+          <zeebe:input source="azure" target="baseRequest.type" />
+          <zeebe:input source="{{secrets.IDP_AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT}}" target="baseRequest.documentIntelligenceConfiguration.endpoint" />
+          <zeebe:input source="{{secrets.IDP_AZURE_DOCUMENT_INTELLIGENCE_KEY}}" target="baseRequest.documentIntelligenceConfiguration.apiKey" />
+          <zeebe:input source="false" target="baseRequest.aiFoundryConfig.usingOpenAI" />
+          <zeebe:input source="{{secrets.IDP_AZURE_AI_FOUNDRY_ENDPOINT}}" target="baseRequest.aiFoundryConfig.endpoint" />
+          <zeebe:input source="{{secrets.IDP_AZURE_AI_FOUNDRY_KEY}}" target="baseRequest.aiFoundryConfig.apiKey" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="2" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connector.IdpExtractionOutBoundTemplate.v1" />
+          <zeebe:header key="resultVariable" value="panData" />
+          <zeebe:header key="retryBackoff" value="PT0S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1dtw7xr</bpmn:incoming>
+      <bpmn:outgoing>Flow_0aa8mrw</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_1ppogyf">
+      <bpmn:incoming>Flow_00q242v</bpmn:incoming>
+      <bpmn:incoming>Flow_0aa8mrw</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ht3xmc</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0aa8mrw" sourceRef="extractPanDetails" targetRef="Gateway_1ppogyf" />
+    <bpmn:sequenceFlow id="Flow_1ht3xmc" sourceRef="Gateway_1ppogyf" targetRef="aiNextStepHandler" />
+    <bpmn:sequenceFlow id="Flow_1ei0o31" sourceRef="aiNextStepHandler" targetRef="Activity_159n2ph" />
+    <bpmn:serviceTask id="aiNextStepHandler" name="AINextStepHandler">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="ai-next-step-handler" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ht3xmc</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ei0o31</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1thewct" sourceRef="Activity_159n2ph" targetRef="Event_13ihibf" />
+    <bpmn:adHocSubProcess id="Activity_159n2ph">
+      <bpmn:extensionElements>
+        <zeebe:adHoc activeElementsCollection="=activeElements" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ei0o31</bpmn:incoming>
+      <bpmn:outgoing>Flow_1thewct</bpmn:outgoing>
+      <bpmn:serviceTask id="validateAadhar" name="Validate aadhar">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="validate-aadhar" />
+        </bpmn:extensionElements>
+      </bpmn:serviceTask>
+      <bpmn:serviceTask id="validatePan" name="Validate pan">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="validate-pan" />
+        </bpmn:extensionElements>
+      </bpmn:serviceTask>
+      <bpmn:userTask id="manualReview" name="Manual Review Check">
+        <bpmn:extensionElements>
+          <zeebe:userTask />
+          <zeebe:formDefinition formId="manualReviewForm" />
+        </bpmn:extensionElements>
+      </bpmn:userTask>
+    </bpmn:adHocSubProcess>
+    <bpmn:startEvent id="kafkaStartEvent" name="KafkaStartEvent" zeebe:modelerTemplate="io.camunda.connectors.inbound.KafkaMessageStart.v1" zeebe:modelerTemplateVersion="7" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0nMTgnIGhlaWdodD0nMTgnIHZpZXdCb3g9JzAgMCAyNTYgNDE2JyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHByZXNlcnZlQXNwZWN0UmF0aW89J3hNaWRZTWlkJz4KICAgIDxwYXRoIGQ9J00yMDEuODE2IDIzMC4yMTZjLTE2LjE4NiAwLTMwLjY5NyA3LjE3MS00MC42MzQgMTguNDYxbC0yNS40NjMtMTguMDI2YzIuNzAzLTcuNDQyIDQuMjU1LTE1LjQzMyA0LjI1NS0yMy43OTcgMC04LjIxOS0xLjQ5OC0xNi4wNzYtNC4xMTItMjMuNDA4bDI1LjQwNi0xNy44MzVjOS45MzYgMTEuMjMzIDI0LjQwOSAxOC4zNjUgNDAuNTQ4IDE4LjM2NSAyOS44NzUgMCA1NC4xODQtMjQuMzA1IDU0LjE4NC01NC4xODQgMC0yOS44NzktMjQuMzA5LTU0LjE4NC01NC4xODQtNTQuMTg0LTI5Ljg3NSAwLTU0LjE4NCAyNC4zMDUtNTQuMTg0IDU0LjE4NCAwIDUuMzQ4LjgwOCAxMC41MDUgMi4yNTggMTUuMzg5bC0yNS40MjMgMTcuODQ0Yy0xMC42Mi0xMy4xNzUtMjUuOTExLTIyLjM3NC00My4zMzMtMjUuMTgydi0zMC42NGMyNC41NDQtNS4xNTUgNDMuMDM3LTI2Ljk2MiA0My4wMzctNTMuMDE5QzEyNC4xNzEgMjQuMzA1IDk5Ljg2MiAwIDY5Ljk4NyAwIDQwLjExMiAwIDE1LjgwMyAyNC4zMDUgMTUuODAzIDU0LjE4NGMwIDI1LjcwOCAxOC4wMTQgNDcuMjQ2IDQyLjA2NyA1Mi43Njl2MzEuMDM4QzI1LjA0NCAxNDMuNzUzIDAgMTcyLjQwMSAwIDIwNi44NTRjMCAzNC42MjEgMjUuMjkyIDYzLjM3NCA1OC4zNTUgNjguOTR2MzIuNzc0Yy0yNC4yOTkgNS4zNDEtNDIuNTUyIDI3LjAxMS00Mi41NTIgNTIuODk0IDAgMjkuODc5IDI0LjMwOSA1NC4xODQgNTQuMTg0IDU0LjE4NCAyOS44NzUgMCA1NC4xODQtMjQuMzA1IDU0LjE4NC01NC4xODQgMC0yNS44ODMtMTguMjUzLTQ3LjU1My00Mi41NTItNTIuODk0di0zMi43NzVhNjkuOTY1IDY5Ljk2NSAwIDAgMCA0Mi42LTI0Ljc3NmwyNS42MzMgMTguMTQzYy0xLjQyMyA0Ljg0LTIuMjIgOS45NDYtMi4yMiAxNS4yNCAwIDI5Ljg3OSAyNC4zMDkgNTQuMTg0IDU0LjE4NCA1NC4xODQgMjkuODc1IDAgNTQuMTg0LTI0LjMwNSA1NC4xODQtNTQuMTg0IDAtMjkuODc5LTI0LjMwOS01NC4xODQtNTQuMTg0LTU0LjE4NHptMC0xMjYuNjk1YzE0LjQ4NyAwIDI2LjI3IDExLjc4OCAyNi4yNyAyNi4yNzFzLTExLjc4MyAyNi4yNy0yNi4yNyAyNi4yNy0yNi4yNy0xMS43ODctMjYuMjctMjYuMjdjMC0xNC40ODMgMTEuNzgzLTI2LjI3MSAyNi4yNy0yNi4yNzF6bS0xNTguMS00OS4zMzdjMC0xNC40ODMgMTEuNzg0LTI2LjI3IDI2LjI3MS0yNi4yN3MyNi4yNyAxMS43ODcgMjYuMjcgMjYuMjdjMCAxNC40ODMtMTEuNzgzIDI2LjI3LTI2LjI3IDI2LjI3cy0yNi4yNzEtMTEuNzg3LTI2LjI3MS0yNi4yN3ptNTIuNTQxIDMwNy4yNzhjMCAxNC40ODMtMTEuNzgzIDI2LjI3LTI2LjI3IDI2LjI3cy0yNi4yNzEtMTEuNzg3LTI2LjI3MS0yNi4yN2MwLTE0LjQ4MyAxMS43ODQtMjYuMjcgMjYuMjcxLTI2LjI3czI2LjI3IDExLjc4NyAyNi4yNyAyNi4yN3ptLTI2LjI3Mi0xMTcuOTdjLTIwLjIwNSAwLTM2LjY0Mi0xNi40MzQtMzYuNjQyLTM2LjYzOCAwLTIwLjIwNSAxNi40MzctMzYuNjQyIDM2LjY0Mi0zNi42NDIgMjAuMjA0IDAgMzYuNjQxIDE2LjQzNyAzNi42NDEgMzYuNjQyIDAgMjAuMjA0LTE2LjQzNyAzNi42MzgtMzYuNjQxIDM2LjYzOHptMTMxLjgzMSA2Ny4xNzljLTE0LjQ4NyAwLTI2LjI3LTExLjc4OC0yNi4yNy0yNi4yNzFzMTEuNzgzLTI2LjI3IDI2LjI3LTI2LjI3IDI2LjI3IDExLjc4NyAyNi4yNyAyNi4yN2MwIDE0LjQ4My0xMS43ODMgMjYuMjcxLTI2LjI3IDI2LjI3MXonCiAgICAgICAgICBzdHlsZT0nZmlsbDojMjMxZjIwJy8+Cjwvc3ZnPg==">
+      <bpmn:extensionElements>
+        <zeebe:properties>
+          <zeebe:property name="inbound.type" value="io.camunda:connector-kafka-inbound:1" />
+          <zeebe:property name="authenticationType" value="credentials" />
+          <zeebe:property name="topic.bootstrapServers" value="http://demo1.camunda.nonpegacoe.dcxapps.click:9092" />
+          <zeebe:property name="topic.topicName" value="insurance-gp" />
+          <zeebe:property name="groupId" value="group-id" />
+          <zeebe:property name="autoOffsetReset" value="latest" />
+          <zeebe:property name="schemaStrategy.type" value="noSchema" />
+          <zeebe:property name="consumeUnmatchedEvents" value="true" />
+          <zeebe:property name="correlationRequired" value="notRequired" />
+          <zeebe:property name="deduplicationModeManualFlag" value="false" />
+          <zeebe:property name="deduplicationMode" value="AUTO" />
+          <zeebe:property name="resultVariable" value="started" />
+          <zeebe:property name="resultExpression" value="={&#10;  &#34;recievedMessage&#34;:value&#10;}" />
+        </zeebe:properties>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_01xfy6g</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_02ban43" messageRef="Message_1x5jzth" />
+    </bpmn:startEvent>
+  </bpmn:process>
+  <bpmn:message id="Message_1x5jzth" name="d1782f6e-6b3a-465d-a6ea-7fa18576804b" zeebe:modelerTemplate="io.camunda.connectors.inbound.KafkaMessageStart.v1" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_oodcys8">
+      <bpmndi:BPMNShape id="Activity_0wyeopw_di" bpmnElement="Activity_0yfnewp">
+        <dc:Bounds x="240" y="100" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_13ihibf_di" bpmnElement="Event_13ihibf">
+        <dc:Bounds x="1412" y="100" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0x9ywh2_di" bpmnElement="extractAaddharDetails">
+        <dc:Bounds x="520" y="210" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1ntj4oh_di" bpmnElement="Gateway_1ntj4oh" isMarkerVisible="true">
+        <dc:Bounds x="395" y="115" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0fcd0w4_di" bpmnElement="extractPanDetails">
+        <dc:Bounds x="520" y="0" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1ppogyf_di" bpmnElement="Gateway_1ppogyf" isMarkerVisible="true">
+        <dc:Bounds x="691" y="110" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_14ijfw6_di" bpmnElement="aiNextStepHandler">
+        <dc:Bounds x="790" y="95" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0csxd43_di" bpmnElement="Activity_159n2ph" isExpanded="true">
+        <dc:Bounds x="970" y="-50" width="240" height="370" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1f6zzra_di" bpmnElement="validateAadhar">
+        <dc:Bounds x="1040" y="-20" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1eqxu17_di" bpmnElement="validatePan">
+        <dc:Bounds x="1040" y="90" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_04dk797_di" bpmnElement="manualReview">
+        <dc:Bounds x="1040" y="200" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_19g6yit_di" bpmnElement="kafkaStartEvent">
+        <dc:Bounds x="142" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="121" y="165" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_01xfy6g_di" bpmnElement="Flow_01xfy6g">
+        <di:waypoint x="178" y="140" />
+        <di:waypoint x="240" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0n51la7_di" bpmnElement="Flow_0n51la7">
+        <di:waypoint x="340" y="140" />
+        <di:waypoint x="395" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00q242v_di" bpmnElement="Flow_00q242v">
+        <di:waypoint x="620" y="250" />
+        <di:waypoint x="716" y="250" />
+        <di:waypoint x="716" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1drakd7_di" bpmnElement="Flow_1drakd7">
+        <di:waypoint x="420" y="165" />
+        <di:waypoint x="420" y="250" />
+        <di:waypoint x="520" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1dtw7xr_di" bpmnElement="Flow_1dtw7xr">
+        <di:waypoint x="420" y="115" />
+        <di:waypoint x="420" y="40" />
+        <di:waypoint x="520" y="40" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0aa8mrw_di" bpmnElement="Flow_0aa8mrw">
+        <di:waypoint x="620" y="40" />
+        <di:waypoint x="716" y="40" />
+        <di:waypoint x="716" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ht3xmc_di" bpmnElement="Flow_1ht3xmc">
+        <di:waypoint x="741" y="135" />
+        <di:waypoint x="790" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ei0o31_di" bpmnElement="Flow_1ei0o31">
+        <di:waypoint x="890" y="135" />
+        <di:waypoint x="970" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1thewct_di" bpmnElement="Flow_1thewct">
+        <di:waypoint x="1210" y="118" />
+        <di:waypoint x="1412" y="118" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

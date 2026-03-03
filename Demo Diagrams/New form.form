@@ -1,0 +1,49 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "acb706e"
+  },
+  "schemaVersion": 19,
+  "id": "Form_0n3p8te",
+  "components": [
+    {
+      "label": "Checkbox group",
+      "values": [
+        {
+          "label": "Value",
+          "value": "value"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_07r9bqy",
+        "columns": null
+      },
+      "id": "Field_0pfd8qo",
+      "key": "checklist_af6bko"
+    },
+    {
+      "label": "File picker",
+      "type": "filepicker",
+      "layout": {
+        "row": "Row_1fju17k",
+        "columns": null
+      },
+      "id": "Field_1vlrkvr",
+      "key": "filepicker_uqeajr"
+    },
+    {
+      "label": "Text field",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_06dv835",
+        "columns": null
+      },
+      "id": "Field_1xz6f1e",
+      "key": "textfield_nh83s8"
+    }
+  ],
+  "type": "default"
+}

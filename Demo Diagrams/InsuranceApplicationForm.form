@@ -1,0 +1,117 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "b75da4e"
+  },
+  "schemaVersion": 19,
+  "id": "applicationForm",
+  "components": [
+    {
+      "text": "# Health Insurance\nApplication Form",
+      "type": "text",
+      "layout": {
+        "row": "Row_013zh8j",
+        "columns": null
+      },
+      "id": "Field_0ncc8je"
+    },
+    {
+      "label": "Name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0djgbju",
+        "columns": null
+      },
+      "id": "Field_0fmpe1q",
+      "key": "name"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Date of Birth",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0o8p1g9",
+        "columns": null
+      },
+      "id": "Field_07p37mf",
+      "key": "dob"
+    },
+    {
+      "label": "Govt. ID Proof",
+      "values": [
+        {
+          "label": "PAN",
+          "value": "pan"
+        },
+        {
+          "label": "Aaddhar",
+          "value": "aaddhar"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_1cxcmx3",
+        "columns": null
+      },
+      "id": "Field_1j317bj",
+      "key": "idType"
+    },
+    {
+      "label": "PAN Number",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0x6jug1",
+        "columns": null
+      },
+      "id": "Field_0ubjet2",
+      "key": "panNo",
+      "conditional": {
+        "hide": "=not(idType = \"pan\")"
+      }
+    },
+    {
+      "label": "Aaddhar Number",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1xz2zl5",
+        "columns": null
+      },
+      "id": "Field_1kfevx0",
+      "key": "aaddharNo",
+      "conditional": {
+        "hide": "=not(idType = \"aaddhar\")"
+      }
+    },
+    {
+      "label": "Upload PAN in .pdf",
+      "type": "filepicker",
+      "layout": {
+        "row": "Row_0ke5ltl",
+        "columns": null
+      },
+      "id": "Field_1tj1w2k",
+      "key": "uploadPan",
+      "accept": ".pdf",
+      "conditional": {
+        "hide": "=not(idType = \"pan\")"
+      }
+    },
+    {
+      "label": "Upload Aaddhar in .pdf",
+      "type": "filepicker",
+      "layout": {
+        "row": "Row_06bofco",
+        "columns": null
+      },
+      "id": "Field_0xxftvm",
+      "key": "uploadAaddhar",
+      "accept": ".pdf",
+      "conditional": {
+        "hide": "=not(idType = \"aaddhar\")"
+      }
+    }
+  ],
+  "type": "default"
+}

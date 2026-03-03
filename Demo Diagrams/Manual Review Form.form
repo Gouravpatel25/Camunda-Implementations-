@@ -1,0 +1,140 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "328abc1"
+  },
+  "schemaVersion": 19,
+  "id": "manualReviewForm",
+  "components": [
+    {
+      "text": "# Health Insurance\nReview Form",
+      "type": "text",
+      "layout": {
+        "row": "Row_1ltvj5s",
+        "columns": null
+      },
+      "id": "Field_0i77vnh"
+    },
+    {
+      "label": "Name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1xhonvt",
+        "columns": null
+      },
+      "id": "Field_1tvvd1a",
+      "key": "name",
+      "readonly": true
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Date of Birth",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1awxopy",
+        "columns": null
+      },
+      "id": "Field_1mg92lk",
+      "key": "dob",
+      "readonly": true
+    },
+    {
+      "label": "Govt. ID Proof",
+      "values": [
+        {
+          "label": "PAN",
+          "value": "pan"
+        },
+        {
+          "label": "Aaddhar",
+          "value": "aaddhar"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_1fl5f2w",
+        "columns": null
+      },
+      "id": "Field_0gngpqh",
+      "key": "idType",
+      "readonly": true
+    },
+    {
+      "label": "PAN Number",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_02f9k9n",
+        "columns": null
+      },
+      "id": "Field_1aj0c6i",
+      "key": "panNo",
+      "readonly": true,
+      "conditional": {
+        "hide": "=not(idType = \"pan\")"
+      }
+    },
+    {
+      "label": "Aaddhar Number",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1g1h5kz",
+        "columns": null
+      },
+      "id": "Field_0worku7",
+      "key": "aaddharNo",
+      "readonly": true,
+      "conditional": {
+        "hide": "=not(idType = \"aaddhar\")"
+      }
+    },
+    {
+      "label": "PAN preview",
+      "type": "documentPreview",
+      "layout": {
+        "row": "Row_15p7h0l",
+        "columns": null
+      },
+      "id": "Field_0ewl490",
+      "dataSource": "=uploadPan",
+      "conditional": {
+        "hide": "=not(idType = \"pan\")"
+      }
+    },
+    {
+      "label": "Aaddhar preview",
+      "type": "documentPreview",
+      "layout": {
+        "row": "Row_0oxi5t9",
+        "columns": null
+      },
+      "id": "Field_0tjyqim",
+      "dataSource": "=uploadAaddhar",
+      "conditional": {
+        "hide": "=not(idType = \"aaddhar\")"
+      }
+    },
+    {
+      "label": "Verification Status",
+      "values": [
+        {
+          "label": "Approve",
+          "value": "approve"
+        },
+        {
+          "label": "Reject",
+          "value": "reject"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_1bucdij",
+        "columns": null
+      },
+      "id": "Field_16ud3zg",
+      "key": "verifStat"
+    }
+  ],
+  "type": "default"
+}

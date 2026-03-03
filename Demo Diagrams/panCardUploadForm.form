@@ -1,0 +1,27 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "b75da4e"
+  },
+  "schemaVersion": 19,
+  "id": "panCardUploadForm",
+  "components": [
+    {
+      "label": "Pan Card PDF Upload",
+      "type": "filepicker",
+      "layout": {
+        "row": "Row_01fi593",
+        "columns": null
+      },
+      "id": "Field_0l5j8nl",
+      "key": "panCardPdf",
+      "validate": {
+        "required": true
+      },
+      "properties": { }
+    }
+  ],
+  "type": "default"
+}
